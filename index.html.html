@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7657f6">
+  <meta name="description" content="Petualangan Angka Ceria — permainan belajar angka untuk anak usia dini.">
+  <title>Petualangan Angka Ceria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Petualangan Angka Ceria">
+        <span class="brand-mark">🔢</span><span><b>Angka<span class="brand-light">Ceria</span></b><small>Belajar sambil bermain!</small></span>
+      </a>
+      <div class="top-actions">
+        <div class="stars-pill">⭐ <b id="starCount">0</b> <span>Bintang</span></div>
+        <button class="sound-btn" id="soundToggle" aria-label="Aktifkan atau matikan suara">🔊</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">🌈 AYO MULAI PETUALANGAN!</span>
+          <h1>Belajar angka jadi<br><span>seru dan menyenangkan!</span></h1>
+          <p>Kenali angka, hitung benda lucu, dan kumpulkan bintang di setiap permainan.</p>
+          <button class="primary-btn" id="startBtn">Mulai bermain <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun">☀️</div><div class="cloud cloud-one">☁️</div>
+          <div class="number-bubble bubble-one">2</div><div class="number-bubble bubble-two">5</div>
+          <div class="mascot">🐻</div><div class="grass">🌼 🌱 🌷 🌱 🌼</div>
+        </div>
+      </section>
+
+      <section class="progress-card">
+        <div><span class="section-kicker">PERJALANANMU</span><h2>Terus kumpulkan bintang! ✨</h2><p id="progressText">Kamu sudah mengumpulkan 0 bintang. Yuk mulai!</p></div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+      </section>
+
+      <section class="games-section" id="games">
+        <div class="section-heading"><div><span class="section-kicker">PILIH PERMAINAN</span><h2>Permainan seru untukmu 🎮</h2></div><span class="game-count">6 permainan</span></div>
+        <div class="game-grid">
+          <button class="game-card purple" data-game="count"><span class="game-emoji">🍎</span><span class="game-tag">BERHITUNG</span><b>Yuk, Menghitung!</b><small>Hitung jumlah benda lucu</small><span class="play-link">Mainkan <i>→</i></span></button>
+          <button class="game-card pink" data-game="match"><span class="game-emoji">🔎</span><span class="game-tag">MENGENAL ANGKA</span><b>Cari Angkanya!</b><small>Temukan angka yang benar</small><span class="play-link">Mainkan <i>→</i></span></button>
+          <button class="game-card yellow" data-game="sequence"><span class="game-emoji">🧩</span><span class="game-tag">URUTAN ANGKA</span><b>Angka Berurutan</b><small>Susun angka dengan tepat</small><span class="play-link">Mainkan <i>→</i></span></button>
+          <button class="game-card blue" data-game="compare"><span class="game-emoji">⚖️</span><span class="game-tag">PERBANDINGAN</span><b>Mana yang Lebih Banyak?</b><small>Bandingkan dua kelompok</small><span class="play-link">Mainkan <i>→</i></span></button>
+          <button class="game-card green" data-game="add"><span class="game-emoji">➕</span><span class="game-tag">PENJUMLAHAN</span><b>Tambah-Tambahan</b><small>Belajar tambah sederhana</small><span class="play-link">Mainkan <i>→</i></span></button>
+          <button class="game-card orange" data-game="quiz"><span class="game-emoji">🏆</span><span class="game-tag">TANTANGAN</span><b>Kuis Bintang</b><small>Uji kemampuan berhitungmu</small><span class="play-link">Mainkan <i>→</i></span></button>
+        </div>
+      </section>
+
+      <section class="tip-card"><span>💡</span><div><b>Tips untuk teman kecil!</b><p>Belajar sedikit demi sedikit setiap hari. Tidak apa-apa jika salah, coba lagi ya!</p></div></section>
+    </main>
+    <footer> dibuat dengan 💜 untuk teman-teman hebat · Petualangan Angka Ceria</footer>
+  </div>
+
+  <div class="modal-backdrop" id="gameModal" aria-hidden="true">
+    <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+      <button class="close-btn" id="closeGame" aria-label="Tutup permainan">✕</button>
+      <div class="modal-top"><span class="modal-icon" id="gameIcon">🍎</span><div><span class="section-kicker" id="gameLabel">BERHITUNG</span><h2 id="gameTitle">Yuk, Menghitung!</h2></div></div>
+      <div class="game-status"><span id="roundText">Soal 1 dari 5</span><span id="roundStars">⭐ 0</span></div>
+      <div class="question-area" id="questionArea"></div>
+      <div class="feedback" id="feedback" aria-live="polite"></div>
+      <div class="modal-bottom"><button class="secondary-btn" id="restartGame">Ulangi</button><button class="primary-btn" id="nextQuestion" disabled>Berikutnya →</button></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
